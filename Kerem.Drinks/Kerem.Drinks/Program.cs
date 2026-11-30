@@ -1,14 +1,13 @@
-﻿using Kerem.Drinks;
-using Microsoft.Extensions.DependencyInjection;
-using Spectre.Console;
+﻿using Spectre.Console;
 
-public class Program
+namespace Kerem.Drinks;
+
+public static class Program
 {
     public static async Task Main()
     {
         {
-            HttpClient client = new HttpClient();
-            AnsiConsole.Write(new FigletText("Kyber Restaurant"));
+            AnsiConsole.Write(new FigletText("C# Bar"));
             while (true)
             {
                 string choice = AnsiConsole.Prompt(
@@ -21,10 +20,41 @@ public class Program
                 switch (choice[0])
                 {
                     case '1':
+                        HttpClient client = new HttpClient();
                         Console.WriteLine(" ");
                         AnsiConsole.MarkupLine($"[bold blue]Please select a category:[/]");
                         CategoryApiService categoryApiService = new CategoryApiService(client);
                         await categoryApiService.CategoryApiCall();
+                        string selectedCategory = Console.ReadLine() ?? " ";
+                        client.Dispose();
+                        if (int.TryParse(selectedCategory, out int selectedCategoryInt))
+                        {
+                            switch (selectedCategoryInt)        
+                            {
+                                case 1:
+                                    AnsiConsole.MarkupLine($"[bold blue]Please select a drink:[/]");
+                                    client = new HttpClient();
+                                    DrinkByCategoryApiService drinkByCategoryApiService = new DrinkByCategoryApiService(client);
+                                    await drinkByCategoryApiService.GetDrinkAsync("Beer");
+                                    client.Dispose();
+                                    break;
+                                case 2:
+                                    AnsiConsole.MarkupLine($"[bold blue]Please select a drink:[/]");
+                                    client = new HttpClient();
+                                    drinkByCategoryApiService = new DrinkByCategoryApiService(client);
+                                    await drinkByCategoryApiService.GetDrinkAsync("Cocktail");
+                                    client.Dispose();
+                                    break;
+                                default:
+                                    AnsiConsole.MarkupLine($"[red]The number of selected category is invalid.[/]");
+                                    break;
+
+                            }
+                        }
+                        else
+                        {
+                            AnsiConsole.MarkupLine($"[red]Your selection is not a number[/]");
+                        }
                         break;
                     case '2':
                         AnsiConsole.MarkupLine("[bold green]Goodbye![/]");

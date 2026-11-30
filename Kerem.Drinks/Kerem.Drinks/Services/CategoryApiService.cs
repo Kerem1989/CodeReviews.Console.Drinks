@@ -19,9 +19,11 @@ namespace Kerem.Drinks ;
             var json = await _httpClient.GetStringAsync(
                 _httpClient.BaseAddress);
             var resultList = JsonConvert.DeserializeObject<Category>(json);
+            int num = 1;
             foreach (var category in resultList.Categories)
             {
-                Console.WriteLine(category.StrCategory);
+                Console.WriteLine($"{num} {category.StrCategory}");
+                num++;
             }
         }
     }
