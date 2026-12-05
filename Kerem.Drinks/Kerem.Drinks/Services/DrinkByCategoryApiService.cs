@@ -1,7 +1,9 @@
 ﻿using System.Net.Http.Headers;
+using Kerem.Drinks.Models;
 using Newtonsoft.Json;
+using Spectre.Console;
 
-namespace Kerem.Drinks ;
+namespace Kerem.Drinks.Services ;
 
     public class DrinkByCategoryApiService
     {
@@ -14,17 +16,30 @@ namespace Kerem.Drinks ;
         public async Task GetDrinkAsync(string name)
         {
             _httpClient.BaseAddress = new Uri($"https://www.thecocktaildb.com/api/json/v1/1/filter.php?c={name}");
-            _httpClient.DefaultRequestHeaders.Accept.Add(
-                new MediaTypeWithQualityHeaderValue("application/json"));
-            var json = await _httpClient.GetStringAsync(
-                _httpClient.BaseAddress);
-            var resultList = JsonConvert.DeserializeObject<Drink>(json);
-            int num = 1;
-            foreach (var property in resultList.Properties)
+            _httpClient.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+            try
             {
-                Console.WriteLine($"{num}: {property.Name}");
-                num++;
-            }
+                var json = await _httpClient.GetStringAsync(
+                    _httpClient.BaseAddress);
+                var resultList = JsonConvert.DeserializeObject<Drink>(json);
+                int num = 1;
+                if (resultList.Properties != null)
+                {
+                    foreach (var property in resultList.Properties)
+                    {
+                        Console.WriteLine($"{num}: {property.Name}");
+                        num++;
+                    }
+                }
+                else
+                {
+                    AnsiConsole.MarkupLine($"[red]Result is empty[/]");
+                }
 
+            }
+            catch (HttpRequestException e)
+            {
+                AnsiConsole.MarkupLine($"[red]{e.Message}[/]");
+            }
         }
     }

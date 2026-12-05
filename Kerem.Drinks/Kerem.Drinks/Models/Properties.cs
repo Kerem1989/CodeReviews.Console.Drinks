@@ -1,6 +1,6 @@
 ﻿using Newtonsoft.Json;
 
-namespace Kerem.Drinks ;
+namespace Kerem.Drinks.Models ;
 
     public class Properties
     {

@@ -1,7 +1,6 @@
-﻿
-using Newtonsoft.Json;
+﻿using Newtonsoft.Json;
 
-namespace Kerem.Drinks ;
+namespace Kerem.Drinks.Models ;
 
 public class Drink
 {
